@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>SQUAD14 NEON ARCADE | دنیای بازی</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090817;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ overflow-x:hidden;
+}
+#particles{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:-2;pointer-events:none;
+}
+.glow{
+ position:fixed;width:350px;height:350px;
+ border-radius:50%;filter:blur(120px);
+ opacity:.25;pointer-events:none;z-index:-1;
+ animation:float 8s ease-in-out infinite alternate;
+}
+.g1{background:#812cff;top:-150px;right:-100px}
+.g2{background:#007dff;bottom:-150px;left:-100px;animation-delay:2s}
+@keyframes float{
+ from{transform:translate(0,0)}
+ to{transform:translate(60px,50px)}
+}
+.container{max-width:1100px;margin:auto;padding:22px}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;
+ animation:slideDown 1s both;
+}
+.logo{font-size:23px;font-weight:bold;color:#c39bff}
+.logo span{color:#55dfff}
+.avatar{
+ width:48px;height:48px;border-radius:50%;
+ display:grid;place-items:center;
+ background:#21143c;border:1px solid #925cff;
+ box-shadow:0 0 20px #813cff88;font-size:23px;
+}
+.hero{
+ margin-top:35px;padding:45px 20px;
+ border:1px solid #7040b8;border-radius:25px;
+ text-align:center;
+ background:linear-gradient(140deg,#21133de8,#101b36e8);
+ box-shadow:0 0 35px #692cff33,inset 0 0 30px #5b2b9a22;
+ animation:appear 1.2s both;
+}
+.hero h1{
+ font-size:clamp(25px,5vw,43px);
+ margin:10px;color:#d4b8ff;
+ text-shadow:0 0 20px #a45bff;
+}
+.hero p{color:#c4bdd7;line-height:2}
+.subtitle{font-size:11px;letter-spacing:3px;color:#59dfff}
+.open{
+ position:relative;overflow:hidden;
+ display:block;width:100%;max-width:350px;
+ margin:25px auto 0;padding:17px;
+ border:1px solid #bd9cff;border-radius:14px;
+ background:linear-gradient(90deg,#762dff,#087dff);
+ color:white;font-size:18px;font-weight:bold;
+ box-shadow:0 0 25px #733cff88;
+ cursor:pointer;transition:.3s;
+ animation:pulse 2s infinite;
+}
+.open:active{transform:scale(.94)}
+.open:before{
+ content:"";position:absolute;top:0;left:-100%;
+ width:60%;height:100%;
+ background:linear-gradient(90deg,transparent,#ffffff66,transparent);
+ transform:skewX(-20deg);
+ animation:shine 3s infinite;
+}
+@keyframes shine{to{left:150%}}
+@keyframes pulse{
+ 50%{box-shadow:0 0 35px #713cff,0 0 60px #007dff55}
+}
+.section-title{
+ margin:35px 0 18px;font-size:21px;
+ animation:appear 1s both;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+.card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#19152e,#101020);
+ border:1px solid #42306c;border-radius:18px;
+ padding:23px 10px;text-align:center;
+ cursor:pointer;transition:transform .25s,box-shadow .25s;
+ animation:rise .8s both;
+}
+.card:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(120deg,transparent,#a36aff22,transparent);
+ transform:translateX(-100%);transition:.5s;
+}
+.card:active{
+ transform:scale(.94);
+ box-shadow:0 0 25px #8c4dff88;
+}
+.card:active:before{transform:translateX(100%)}
+.emoji{
+ font-size:35px;display:block;
+ filter:drop-shadow(0 0 10px #8c4dff);
+}
+.card h3{margin:12px 0 5px}
+.card p{font-size:12px;color:#aaa}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:25px;
+}
+.stat{
+ background:#17142a;padding:17px;
+ border-radius:15px;text-align:center;
+ border:1px solid #42306c;
+}
+.stat strong{
+ display:block;color:#62cfff;font-size:22px;
+ margin-bottom:7px;
+}
+footer{text-align:center;color:#777;margin-top:40px;font-size:12px}
+.toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,30px);
+ background:#241543;border:1px solid #925cff;
+ color:white;padding:13px 20px;border-radius:12px;
+ opacity:0;pointer-events:none;transition:.3s;
+ box-shadow:0 0 25px #733cff66;
+ z-index:10;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.ripple{
+ position:fixed;width:12px;height:12px;
+ border:2px solid #a87aff;border-radius:50%;
+ transform:translate(-50%,-50%);
+ pointer-events:none;z-index:20;
+ animation:ripple .65s ease-out forwards;
+}
+@keyframes ripple{
+ to{width:90px;height:90px;opacity:0}
+}
+@keyframes appear{
+ from{opacity:0;transform:scale(.96)}
+ to{opacity:1;transform:scale(1)}
+}
+@keyframes rise{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes slideDown{
+ from{opacity:0;transform:translateY(-25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .hero{padding:60px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+ animation-duration:.01ms!important;
+ animation-iteration-count:1!important;
+ transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<canvas id="particles"></canvas>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<div class="container">
+<header>
+ <div class="logo">SQUAD14 <span>ARCADE</span></div>
+ <div class="avatar">🎮</div>
+</header>
+
+<section class="hero">
+ <div class="subtitle">TOUCH • PLAY • COMPETE • WIN</div>
+ <h1>SQUAD14 NEON ARCADE</h1>
+ <p>دروازه‌ای به دنیای بازی و رقابت</p>
+ <p>بازی کن، امتیاز بگیر و قهرمان Squad14 شو!</p>
+ <button class="open" onclick="showToast('🚀 به آرکید خوش آمدی!')">
+ 🚀 ورود به آرکید
+ </button>
+</section>
+
+<h2 class="section-title">🎯 دنیای آرکید</h2>
+
+<div class="grid">
+ <div class="card" onclick="showToast('🎮 بازی‌ها به زودی فعال می‌شوند')">
+  <span class="emoji">🎮</span>
+  <h3>بازی‌ها</h3>
+  <p>ماجراجویی شروع می‌شود</p>
+ </div>
+ <div class="card" onclick="showToast('🏆 جدول رتبه‌بندی به زودی فعال می‌شود')">
+  <span class="emoji">🏆</span>
+  <h3>رتبه‌بندی</h3>
+  <p>قهرمانان Squad14</p>
+ </div>
+ <div class="card" onclick="showToast('👤 پروفایل به زودی فعال می‌شود')">
+  <span class="emoji">👤</span>
+  <h3>پروفایل</h3>
+  <p>شناسنامه بازیکن</p>
+ </div>
+ <div class="card" onclick="showToast('⭐ سیستم امتیاز به زودی فعال می‌شود')">
+  <span class="emoji">⭐</span>
+  <h3>امتیازات</h3>
+  <p>امتیازهای تو</p>
+ </div>
+</div>
+
+<div class="stats">
+ <div class="stat"><strong>۰</strong>امتیاز من</div>
+ <div class="stat"><strong>۱</strong>فصل اول</div>
+</div>
+
+<footer>SQUAD14 NEON ARCADE 💜<br>POWERED BY SQUAD14</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+}
+
+function showToast(message){
+ const box=document.getElementById("toast");
+ box.textContent=message;
+ box.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>box.classList.remove("show"),2200);
+}
+
+// افکت موج نور هنگام لمس و کلیک
+document.addEventListener("pointerdown",e=>{
+ const r=document.createElement("div");
+ r.className="ripple";
+ r.style.left=e.clientX+"px";
+ r.style.top=e.clientY+"px";
+ document.body.appendChild(r);
+ setTimeout(()=>r.remove(),700);
+});
+
+// ذرات نوری پس‌زمینه
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ particles=Array.from({length:Math.min(65,Math.floor(canvas.width/15))},
+ ()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  size:Math.random()*2+0.5,
+  speed:Math.random()*.35+.1
+ }));
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.y-=p.speed;
+  if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fillStyle="rgba(160,115,255,.7)";
+  ctx.shadowBlur=12;
+  ctx.shadowColor="#8c4dff";
+  ctx.fill();
+ });
+ requestAnimationFrame(animate);
+}
+window.addEventListener("resize",resize);
+resize();
+animate();
+</script>
+</body>
+</html>
